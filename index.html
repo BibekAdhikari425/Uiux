@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>UX/UI Design Question Bank — Audio & Flashcard Study App</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -70,12 +70,23 @@
     .dark mark.search-hit {
       background: rgba(250, 204, 21, 0.35);
     }
+    /* Mobile browsers: 100vh extends under the toolbar and hides the footer.
+       dvh tracks the *visible* viewport, keeping the bottom bar on screen. */
+    #appFrame {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+    }
+    #appFrame > footer {
+      padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 dark:bg-neutral-950 dark:text-slate-100 transition-colors duration-200 flex justify-center items-stretch min-h-screen overflow-hidden">
+<body class="bg-slate-100 text-slate-900 dark:bg-neutral-950 dark:text-slate-100 transition-colors duration-200 flex justify-center items-stretch min-h-dvh overflow-hidden">
 
   <!-- Mobile-Centered App Frame (Max width 480px on desktop, full width on mobile) -->
-  <div id="appFrame" class="w-full max-w-[480px] h-screen max-h-screen bg-white dark:bg-neutral-900 sm:border-x sm:border-slate-200 dark:sm:border-neutral-800 flex flex-col justify-between px-3.5 py-3 relative">
+  <div id="appFrame" class="w-full max-w-[480px] h-dvh max-h-dvh bg-white dark:bg-neutral-900 sm:border-x sm:border-slate-200 dark:sm:border-neutral-800 flex flex-col justify-between px-3.5 py-3 relative">
 
     <!-- 1. TOP BAR (soft rounded bar with Unit filter + Search + Circular Theme Toggle on right) -->
     <header class="w-full rounded-[24px] border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 py-2 flex items-center justify-between gap-2 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
